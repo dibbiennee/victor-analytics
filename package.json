@@ -1,0 +1,9 @@
+{
+  "name": "victor-analytics",
+  "version": "1.0.0",
+  "description": "Installer dello snippet di tracking Victor Analytics (nucleo): rileva HTML/Next.js e inietta lo snippet.",
+  "type": "module",
+  "bin": { "victor-analytics": "install.mjs" },
+  "engines": { "node": ">=16" },
+  "license": "MIT"
+}
