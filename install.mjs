@@ -35,8 +35,10 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const ENDPOINT = "https://nucleo-wine.vercel.app";
-const SNIPPET_MARK = "nucleo-wine.vercel.app/t.js";
+const ENDPOINT = "https://victoranalytics.vercel.app";
+// Riconosce lo snippet già presente con uno qualsiasi dei domini noti (per l'idempotenza)
+const SNIPPET_HOSTS = ["victoranalytics.vercel.app/t.js", "nucleo-wine.vercel.app/t.js"];
+function hasSnippet(s) { return SNIPPET_HOSTS.some((h) => s.includes(h)); }
 const IGNORE_DIRS = new Set([
   "node_modules", ".git", ".next", ".vercel", "dist", "build", "out", ".cache", ".turbo",
 ]);
@@ -169,7 +171,7 @@ function integrateStatic(dir) {
   for (const file of targets) {
     let html;
     try { html = fs.readFileSync(file, "utf8"); } catch { continue; }
-    if (html.includes(SNIPPET_MARK)) continue; // idempotente
+    if (hasSnippet(html)) continue; // idempotente
     const closeHead = html.search(/<\/head>/i);
     if (closeHead === -1) { console.log(`   ⚠️  niente </head>, salto: ${path.relative(dir, file)}`); continue; }
     const conv = convAbs.has(file);
@@ -198,7 +200,7 @@ function integrateNext(dir) {
     );
   }
   let src = fs.readFileSync(layout, "utf8");
-  if (src.includes(SNIPPET_MARK)) return [];
+  if (hasSnippet(src)) return [];
 
   // 1) import Script
   if (!/from\s+["']next\/script["']/.test(src)) {
@@ -242,7 +244,7 @@ function snippetPresentAnywhere(dir) {
   walk(dir, 6, (f) => {
     if (found) return;
     if (/\.(tsx|jsx|ts|js|mjs|cjs|html|astro|vue|svelte)$/i.test(f)) {
-      try { if (fs.readFileSync(f, "utf8").includes(SNIPPET_MARK)) found = true; } catch { /* ignore */ }
+      try { if (hasSnippet(fs.readFileSync(f, "utf8"))) found = true; } catch { /* ignore */ }
     }
   });
   return found;

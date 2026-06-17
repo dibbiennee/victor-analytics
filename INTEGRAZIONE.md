@@ -3,7 +3,7 @@
 Sistema di tracciamento leggero e multi-sito. Per integrare un sito basta **una riga**.
 Nessun cookie (usa solo `sessionStorage`), nessuna dipendenza, asincrono: non rallenta il sito.
 
-**Endpoint:** `https://nucleo-wine.vercel.app`
+**Endpoint:** `https://victoranalytics.vercel.app`
 
 ---
 
@@ -36,7 +36,7 @@ Opzioni:
 Incollare nel `<head>` di **tutte le pagine** (cambia solo `data-site`):
 
 ```html
-<script src="https://nucleo-wine.vercel.app/t.js" data-site="NOME_SITO" defer></script>
+<script src="https://victoranalytics.vercel.app/t.js" data-site="NOME_SITO" defer></script>
 ```
 
 Traccia automaticamente: visite, profondità di scroll (25/50/75/100%), tempo sulla pagina,
@@ -50,7 +50,7 @@ Carica lo snippet col componente `Script` nel layout principale (`app/layout.tsx
 import Script from "next/script";
 
 // dentro il <body>:
-<Script src="https://nucleo-wine.vercel.app/t.js" data-site="NOME_SITO" strategy="afterInteractive" />
+<Script src="https://victoranalytics.vercel.app/t.js" data-site="NOME_SITO" strategy="afterInteractive" />
 ```
 
 ## 2. Conversione (pagina di "grazie" / pagamento riuscito)
@@ -59,13 +59,13 @@ Va segnalata la conversione quando l'acquisto è andato a buon fine. Due modi:
 
 **a) Pagina dedicata di grazie** — aggiungi `data-conversion="1"` allo stesso script:
 ```html
-<script src="https://nucleo-wine.vercel.app/t.js" data-site="NOME_SITO" data-conversion="1" defer></script>
+<script src="https://victoranalytics.vercel.app/t.js" data-site="NOME_SITO" data-conversion="1" defer></script>
 ```
 
 **b) Conversione via JavaScript** (es. dopo un pagamento andato a buon fine, senza cambio pagina):
 ```js
 navigator.sendBeacon(
-  "https://nucleo-wine.vercel.app/api/track",
+  "https://victoranalytics.vercel.app/api/track",
   new Blob([JSON.stringify({ site: "NOME_SITO", event: "conversion", page: location.pathname })], { type: "text/plain" })
 );
 ```
@@ -82,7 +82,7 @@ pulsante come "acquista", aggiungi l'attributo `data-track-buy`:
 Lo script traccia la pagina d'ingresso. Per le navigazioni interne senza ricaricamento, si può
 ri-emettere una "view" al cambio rotta (facoltativo) con:
 ```js
-navigator.sendBeacon("https://nucleo-wine.vercel.app/api/track",
+navigator.sendBeacon("https://victoranalytics.vercel.app/api/track",
   new Blob([JSON.stringify({ site:"NOME_SITO", event:"view", page:location.pathname })],{type:"text/plain"}));
 ```
 
@@ -106,13 +106,13 @@ navigator.sendBeacon("https://nucleo-wine.vercel.app/api/track",
 
 1. Nel `<head>` di `pay.html`:
    ```html
-   <script src="https://nucleo-wine.vercel.app/t.js" data-site="elitewebconsult" defer></script>
+   <script src="https://victoranalytics.vercel.app/t.js" data-site="elitewebconsult" defer></script>
    ```
 2. Nel punto del codice in cui **il pagamento è andato a buon fine** (prima del redirect a
    `esamefacile.site/checkout/success`), aggiungere:
    ```js
    try {
-     navigator.sendBeacon("https://nucleo-wine.vercel.app/api/track",
+     navigator.sendBeacon("https://victoranalytics.vercel.app/api/track",
        new Blob([JSON.stringify({ site:"elitewebconsult", event:"conversion", page:location.pathname })],{type:"text/plain"}));
    } catch (e) {}
    ```
