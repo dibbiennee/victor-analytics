@@ -35,9 +35,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const ENDPOINT = "https://victoranalytics.vercel.app";
+const ENDPOINT = "https://victoranalytics-live.vercel.app";
 // Riconosce lo snippet già presente con uno qualsiasi dei domini noti (per l'idempotenza)
-const SNIPPET_HOSTS = ["victoranalytics.vercel.app/t.js", "nucleo-wine.vercel.app/t.js"];
+const SNIPPET_HOSTS = ["victoranalytics-live.vercel.app/t.js", "victoranalytics.vercel.app/t.js", "nucleo-wine.vercel.app/t.js"];
 function hasSnippet(s) { return SNIPPET_HOSTS.some((h) => s.includes(h)); }
 const IGNORE_DIRS = new Set([
   "node_modules", ".git", ".next", ".vercel", "dist", "build", "out", ".cache", ".turbo",

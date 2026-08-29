@@ -1,7 +1,7 @@
 # Victor Analytics — installer
 
 Installer **generico, zero-dipendenze** dello snippet di tracking Victor Analytics
-(endpoint: `https://victoranalytics.vercel.app`).
+(endpoint: `https://victoranalytics-live.vercel.app`).
 
 ## Uso (da qualsiasi progetto)
 
